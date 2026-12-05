@@ -161,7 +161,7 @@ export default function Home() {
     setMessage("Complaint submitted successfully!");
   }
 
-  // Gemini AI chatbot
+  // Gemini AI chatbot with campus information
   async function handleChat(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
@@ -185,6 +185,11 @@ export default function Home() {
         },
         body: JSON.stringify({
           message: userMessage,
+          campusData: {
+            events,
+            announcements,
+            lostItems,
+          },
         }),
       });
 
@@ -210,7 +215,8 @@ export default function Home() {
         ...prev,
         {
           role: "assistant",
-          text: "Sorry, Gemini is currently unavailable. Please try again.",
+          text:
+            "Sorry, Gemini is currently unavailable. Please try again.",
         },
       ]);
     } finally {
@@ -241,14 +247,12 @@ export default function Home() {
 
   return (
     <div className="app">
-
       <header className="header">
         <h1>CampusConnect</h1>
         <p>Your Smart Campus Helpdesk</p>
       </header>
 
       <div className="layout">
-
         <aside className="sidebar">
           <h3>Menu</h3>
 
@@ -266,7 +270,6 @@ export default function Home() {
         </aside>
 
         <main className="main">
-
           {/* DASHBOARD */}
 
           {active === "Dashboard" && (
@@ -277,10 +280,11 @@ export default function Home() {
               </p>
 
               <div className="cards">
-
                 <div className="card">
                   <h3>📢 Announcements</h3>
-                  <p>{announcements.length} campus updates</p>
+                  <p>
+                    {announcements.length} campus updates
+                  </p>
                 </div>
 
                 <div className="card">
@@ -295,9 +299,10 @@ export default function Home() {
 
                 <div className="card">
                   <h3>📝 Complaints</h3>
-                  <p>{complaints.length} complaints submitted</p>
+                  <p>
+                    {complaints.length} complaints submitted
+                  </p>
                 </div>
-
               </div>
 
               <h2>Recent Announcements</h2>
@@ -423,7 +428,9 @@ export default function Home() {
 
                       <button
                         className="view-button"
-                        onClick={() => setSelectedItem(item.id)}
+                        onClick={() =>
+                          setSelectedItem(item.id)
+                        }
                       >
                         View Details →
                       </button>
@@ -503,7 +510,9 @@ export default function Home() {
 
                       <button
                         className="view-button"
-                        onClick={() => setSelectedEvent(event.id)}
+                        onClick={() =>
+                          setSelectedEvent(event.id)
+                        }
                       >
                         View Event Details →
                       </button>
@@ -727,7 +736,6 @@ export default function Home() {
               </div>
             </>
           )}
-
         </main>
       </div>
     </div>
